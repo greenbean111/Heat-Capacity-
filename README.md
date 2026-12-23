@@ -1,8 +1,8 @@
 # Aqueous Electrolyte Heat Capacity Program
 
-Designed and developed by Manvik Nelacanti ([https://github.com/greenbean111/Heat-Capacity-](https://github.com/greenbean111/Heat-Capacity-)).
-
 A program designed to provide a more realistic solution-specific heat capacity for aqueous solutions. In experimental trials, it is inaccurate to assume a pure water solution when tracking calorimetry after a salt is dissolved, so recalculating the specific heat of solution provides a more accurate basepoint. The tool is built on **Laliberté (2009)** (`thermo`), **NIST** standard enthalpies of formation (Hess's Law), **IAPWS-95** pure-water heat capacity, and literature temperature-dependent solubility curves $S(T)$.
+
+Designed and developed by Manvik Nelacanti ([https://github.com/greenbean111/Heat-Capacity-](https://github.com/greenbean111/Heat-Capacity-)).
 
 ## Process
 
