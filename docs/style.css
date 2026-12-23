@@ -1,0 +1,576 @@
+/* Naturally simple, clean scientific layout — faithful to wireframe spacing */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top bar */
+.topbar {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.menu-wrap {
+  position: relative;
+  flex-shrink: 0;
+  padding-bottom: 2px;
+}
+
+.hamburger-btn {
+  width: 32px;
+  height: 28px;
+  padding: 5px 5px;
+  background: transparent;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hamburger-btn span {
+  display: block;
+  height: 2px;
+  background: #222222;
+  width: 100%;
+}
+
+.hamburger-btn:hover {
+  background: #f5f5f5;
+  border-color: #999999;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 34px;
+  left: 0;
+  width: 144px;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  z-index: 100;
+  display: none;
+}
+
+.nav-dropdown.open {
+  display: block;
+}
+
+.nav-dropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: none;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  color: #222222;
+}
+
+.nav-dropdown button:last-child {
+  border-bottom: none;
+}
+
+.nav-dropdown button:hover {
+  background: #f4f4f4;
+}
+
+.nav-dropdown button.active {
+  font-weight: 600;
+  background: #f0f0f0;
+}
+
+/* Controls Row */
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  flex: 1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 12px;
+  color: #555555;
+}
+
+.field input {
+  height: 32px;
+  padding: 4px 8px;
+  border: 1px solid #bbbbbb;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #333333;
+}
+
+.field-solution {
+  position: relative;
+  min-width: 245px;
+}
+
+.solute-list {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  right: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #bbbbbb;
+  z-index: 90;
+  display: none;
+}
+
+.solute-list.open {
+  display: block;
+}
+
+.solute-item {
+  padding: 6px 9px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.solute-item:hover {
+  background: #f2f2f2;
+}
+
+.solute-tag {
+  font-size: 11px;
+  color: #777777;
+  white-space: nowrap;
+}
+
+.field-num input {
+  width: 96px;
+}
+
+.btn {
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid #222222;
+  border-radius: 2px;
+  background: #222222;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #3d3d3d;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: #222222;
+  border-color: #aaaaaa;
+}
+
+.btn-outline:hover {
+  background: #f5f5f5;
+  border-color: #555555;
+}
+
+/* Main */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* Middle Split: Results Table (left) + Experimental Data (right) */
+.top-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 26px;
+}
+
+@media (max-width: 860px) {
+  .top-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section-label {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: #1a1a1a;
+}
+
+/* Clean open-ruled tables matching the hand-drawn wireframe */
+table.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+table.simple-table th,
+table.simple-table td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  border-right: 1px solid #e0e0e0;
+}
+
+table.simple-table th:last-child,
+table.simple-table td:last-child {
+  border-right: none;
+}
+
+table.simple-table thead th {
+  border-bottom: 1.5px solid #333333;
+  font-weight: 600;
+  color: #222222;
+  background: transparent;
+}
+
+table.simple-table td.num,
+table.simple-table th.num {
+  text-align: right;
+}
+
+.status-notes {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #333333;
+  line-height: 1.55;
+}
+
+.status-notes.warn {
+  color: #a60000;
+}
+
+.status-notes .line {
+  margin-bottom: 2px;
+}
+
+/* Experimental Data panel (open, clean, matches right side of sketch) */
+.exp-panel {
+  padding-top: 0;
+}
+
+.exp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.exp-toggle {
+  font-size: 13px;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+table.exp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-bottom: 8px;
+}
+
+table.exp-table th,
+table.exp-table td {
+  border-right: 1px solid #dddddd;
+  padding: 4px 5px;
+  text-align: left;
+}
+
+table.exp-table th:last-child,
+table.exp-table td:last-child {
+  border-right: none;
+}
+
+table.exp-table thead th {
+  border-bottom: 1.5px solid #333333;
+  font-weight: 600;
+  font-size: 12px;
+  color: #333333;
+}
+
+table.exp-table input {
+  width: 100%;
+  height: 28px;
+  padding: 2px 6px;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 12.5px;
+  background: #ffffff;
+}
+
+table.exp-table input[readonly] {
+  background: #f9f9f9;
+  color: #444444;
+  border-color: #e2e2e2;
+}
+
+.exp-subrow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.exp-subrow label {
+  font-size: 12px;
+  color: #555555;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exp-subrow input {
+  width: 76px;
+  height: 26px;
+  padding: 2px 6px;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 12.5px;
+}
+
+.exp-readout {
+  font-size: 12.5px;
+  color: #444444;
+  line-height: 1.5;
+}
+
+/* Graphs Section */
+.graphs-section {
+  margin-top: 8px;
+}
+
+.graphs-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 820px) {
+  .graphs-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+.graph-wrap {
+  background: #ffffff;
+}
+
+.graph-bottom {
+  max-width: 680px;
+}
+
+.svg-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  fill: #1a1a1a;
+}
+
+.svg-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  fill: #333333;
+}
+
+.svg-tick {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 10px;
+  fill: #555555;
+}
+
+.svg-legend {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 10px;
+  fill: #222222;
+}
+
+.svg-annot {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: #111111;
+}
+
+.footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+/* Process & Citations pages */
+.doc-page {
+  max-width: 760px;
+}
+
+.doc-page h1 {
+  font-size: 20px;
+  font-weight: 600;
+  border-bottom: 1px solid #dddddd;
+  padding-bottom: 8px;
+  margin-top: 0;
+}
+
+.doc-page h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 22px;
+}
+
+.doc-page a {
+  color: #1a1a1a;
+  text-decoration: underline;
+}
+
+.placeholder-note {
+  border-left: 3px solid #999999;
+  padding: 8px 12px;
+  background: #f9f9f9;
+  font-size: 13px;
+  color: #444444;
+}
+
+.process-diagram {
+  margin: 12px 0 14px;
+  border: 1px solid #e4e4e4;
+  padding: 10px 8px 4px;
+  background: #ffffff;
+}
+
+/* Print-only Page 2 Basic Summary Table (Page 1 = 3 Graphs, Page 2 = Basic Table) */
+.print-summary {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+
+  .topbar,
+  .top-split,
+  .footer-actions,
+  #page-process,
+  #page-citations {
+    display: none !important;
+  }
+
+  #page-simulation {
+    display: block !important;
+  }
+
+  main {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .graphs-section {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .graphs-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .graph-wrap {
+    break-inside: avoid;
+  }
+
+  .graph-bottom {
+    margin: 0 auto;
+  }
+
+  .print-summary {
+    display: block !important;
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 13px;
+  }
+
+  .print-summary h2 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+
+  .print-summary table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+  }
+
+  .print-summary th,
+  .print-summary td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #cccccc;
+    text-align: left;
+  }
+
+  .print-summary th {
+    border-bottom: 1.5px solid #222222;
+    font-weight: 600;
+  }
+
+  .print-summary td.num,
+  .print-summary th.num {
+    text-align: right;
+  }
+}

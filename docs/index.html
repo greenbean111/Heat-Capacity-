@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aqueous Electrolyte Heat Capacity Program</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="menu-wrap">
+      <button id="menu-btn" class="hamburger-btn" aria-label="Menu" title="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="nav-dropdown" class="nav-dropdown">
+        <button data-page="simulation" class="active">Simulation</button>
+        <button data-page="process">Process</button>
+        <button data-page="citations">Citations</button>
+      </nav>
+    </div>
+
+    <div class="controls-row" id="sim-controls">
+      <div class="field field-solution">
+        <label for="solute-search">Solution</label>
+        <input id="solute-search" type="text" autocomplete="off" placeholder="Search salt (e.g. CaCl2, NH4NO3)..." />
+        <div id="solute-list" class="solute-list"></div>
+      </div>
+
+      <div class="field field-num">
+        <label for="input-water">mL H<sub>2</sub>O</label>
+        <input id="input-water" type="number" step="any" value="30.0" min="0.1" />
+      </div>
+
+      <div class="field field-num">
+        <label for="input-dt">&deg;C Change</label>
+        <input id="input-dt" type="number" step="any" value="20.0" />
+      </div>
+
+      <div class="field field-num">
+        <label for="input-ti">Start T (&deg;C)</label>
+        <input id="input-ti" type="number" step="any" value="22.0" />
+      </div>
+
+      <button id="run-btn" class="btn">Run</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE 1: SIMULATION -->
+    <section id="page-simulation" class="page active">
+      <div class="top-split">
+        <!-- Left: Results Table -->
+        <div>
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th class="num">Grams Needed</th>
+                <th class="num">c<sub>p</sub> Solution (J/g&middot;&deg;C)</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody">
+              <tr><td colspan="3">Click Run to compute.</td></tr>
+            </tbody>
+          </table>
+          <div id="status-box" class="status-notes"></div>
+        </div>
+
+        <!-- Right: Experimental Data (Optional) -->
+        <div class="exp-panel">
+          <div class="exp-top">
+            <span class="section-label" style="margin:0;">Experimental Data</span>
+            <label class="exp-toggle">
+              <input id="exp-enable" type="checkbox" />
+              Use experimental data
+            </label>
+          </div>
+          <table class="exp-table">
+            <thead>
+              <tr>
+                <th>Salt</th>
+                <th>C<sub>cal</sub> (J/&deg;C)</th>
+                <th>Grams</th>
+                <th>Temp Change (&deg;C)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input id="exp-salt" type="text" readonly /></td>
+                <td><input id="exp-ccal" type="number" step="any" placeholder="60.47" /></td>
+                <td><input id="exp-grams" type="number" step="any" placeholder="3.328" /></td>
+                <td><input id="exp-dt" type="number" step="any" placeholder="12.1" /></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="exp-subrow">
+            <label>Start T (&deg;C): <input id="exp-ti" type="number" step="any" value="22.0" /></label>
+            <label>mL H<sub>2</sub>O: <input id="exp-water" type="number" step="any" value="30.0" /></label>
+          </div>
+          <div id="exp-readout" class="exp-readout"></div>
+        </div>
+      </div>
+
+      <!-- Graphs Section (Printed on Page 1 of PDF) -->
+      <div class="graphs-section">
+        <div class="section-label">Graphs:</div>
+        <div class="graphs-top">
+          <div class="graph-wrap" id="plot-full"></div>
+          <div class="graph-wrap" id="plot-zoomed"></div>
+        </div>
+        <div class="graph-wrap graph-bottom" id="plot-intersection"></div>
+      </div>
+
+      <!-- Bottom-right Export Button -->
+      <div class="footer-actions">
+        <button id="export-pdf-btn" class="btn btn-outline">Export as PDF</button>
+      </div>
+
+      <!-- Print-Only Page 2 Summary Table -->
+      <div id="print-summary" class="print-summary"></div>
+    </section>
+
+    <!-- PAGE 2: PROCESS -->
+    <section id="page-process" class="page doc-page">
+      <h1>Process</h1>
+
+      <p><strong>1)</strong></p>
+      <div class="process-diagram">
+        <svg viewBox="0 0 650 124" width="100%" height="auto" aria-label="Bond breaking and hydration-shell formation">
+          <!-- 1 -->
+          <text x="16" y="20" class="svg-label">1) Ionic bond (Coulombic attraction)</text>
+          <circle cx="58" cy="64" r="14" fill="none" stroke="#222" stroke-width="1.5"/>
+          <text x="58" y="69" text-anchor="middle" class="svg-label">+</text>
+          <line x1="72" y1="64" x2="96" y2="64" stroke="#222" stroke-width="2"/>
+          <circle cx="110" cy="64" r="14" fill="#222"/>
+          <text x="110" y="69" text-anchor="middle" fill="#fff" font-size="12">&minus;</text>
+
+          <!-- 2 -->
+          <text x="230" y="20" class="svg-label">2) Energy taken to break bond</text>
+          <circle cx="256" cy="64" r="14" fill="none" stroke="#222" stroke-width="1.5"/>
+          <text x="256" y="69" text-anchor="middle" class="svg-label">+</text>
+          <line x1="274" y1="64" x2="304" y2="64" stroke="#666" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <circle cx="322" cy="64" r="14" fill="#222"/>
+          <text x="322" y="69" text-anchor="middle" fill="#fff" font-size="12">&minus;</text>
+          <text x="289" y="106" text-anchor="middle" class="svg-tick">H<tspan dy="3" font-size="8">broken</tspan><tspan dy="-3"> = + (taken in)</tspan></text>
+
+          <!-- 3 -->
+          <text x="415" y="20" class="svg-label">3) Energy released in hydration-shell formation</text>
+          <circle cx="480" cy="64" r="13" fill="none" stroke="#222" stroke-width="1.5"/>
+          <text x="480" y="69" text-anchor="middle" class="svg-label">+</text>
+          <line x1="480" y1="40" x2="480" y2="47" stroke="#444" stroke-width="1.2"/>
+          <line x1="480" y1="81" x2="480" y2="88" stroke="#444" stroke-width="1.2"/>
+          <line x1="456" y1="64" x2="463" y2="64" stroke="#444" stroke-width="1.2"/>
+          <line x1="497" y1="64" x2="504" y2="64" stroke="#444" stroke-width="1.2"/>
+          <line x1="463" y1="47" x2="468" y2="52" stroke="#444" stroke-width="1.2"/>
+          <line x1="492" y1="76" x2="497" y2="81" stroke="#444" stroke-width="1.2"/>
+          <line x1="497" y1="47" x2="492" y2="52" stroke="#444" stroke-width="1.2"/>
+          <line x1="468" y1="76" x2="463" y2="81" stroke="#444" stroke-width="1.2"/>
+
+          <circle cx="558" cy="64" r="13" fill="#222"/>
+          <text x="558" y="69" text-anchor="middle" fill="#fff" font-size="12">&minus;</text>
+          <line x1="558" y1="40" x2="558" y2="47" stroke="#444" stroke-width="1.2"/>
+          <line x1="558" y1="81" x2="558" y2="88" stroke="#444" stroke-width="1.2"/>
+          <line x1="534" y1="64" x2="541" y2="64" stroke="#444" stroke-width="1.2"/>
+          <line x1="575" y1="64" x2="582" y2="64" stroke="#444" stroke-width="1.2"/>
+          <line x1="541" y1="47" x2="546" y2="52" stroke="#444" stroke-width="1.2"/>
+          <line x1="570" y1="76" x2="575" y2="81" stroke="#444" stroke-width="1.2"/>
+          <line x1="575" y1="47" x2="570" y2="52" stroke="#444" stroke-width="1.2"/>
+          <line x1="546" y1="76" x2="541" y2="81" stroke="#444" stroke-width="1.2"/>
+          <text x="519" y="106" text-anchor="middle" class="svg-tick">H<tspan dy="3" font-size="8">formed</tspan><tspan dy="-3"> = &minus; (released)</tspan></text>
+        </svg>
+      </div>
+      <p>Net enthalpy of solution: &Delta;H<sub>soln</sub> = H<sub>broken</sub> + H<sub>formed</sub> &nbsp;(net energy released = |H<sub>formed</sub>| &minus; |H<sub>broken</sub>|).</p>
+
+      <p><strong>2)</strong> The total energy released or absorbed flows into the surroundings. The specific heat capacity of the entire solution depends on:</p>
+      <ul>
+        <li>specific heat of bulk water (water&ndash;water hydrogen bonding)</li>
+        <li>hydration shells (water&ndash;ion electrostriction)</li>
+        <li>ions themselves (mass and internal modes)</li>
+        <li>ion&ndash;ion interactions (Debye&ndash;H&uuml;ckel)</li>
+      </ul>
+
+      <p>
+        <strong>3)</strong> It is not feasible to run a quantum simulation of every single molecule in a large beaker, so empirical laboratory data is used instead, inherently accounting for all of the factors above (as they are what shape the measured outcomes).
+      </p>
+      <p>
+        Laliberté (2009) cataloged and streamlined a large body of empirical data for the solution-specific heat capacity of common ionic salts in water. From this data, a curve was fitted&mdash;essentially drawing a smooth curve through experimental measurements rather than deriving the physics from scratch&mdash;allowing predictions for different salts while varying concentration (w<sub>s</sub>) and temperature (T).
+      </p>
+      <ul>
+        <li>Different fitted parameters (constants) govern different salts: [a<sub>1</sub>, a<sub>2</sub>, &hellip;, a<sub>6</sub>].</li>
+      </ul>
+
+      <p>
+        <strong>4)</strong> In an aqueous calorimetry problem, the target temperature change (&Delta;T) is known, leaving two coupled unknowns: the mass of solute (<em>x</em>) and the resulting solution-specific heat capacity (c<sub>p</sub>).
+      </p>
+      <div class="process-diagram">
+        <svg viewBox="0 0 560 185" width="100%" height="auto" aria-label="Cp vs grams intersection">
+          <line x1="65" y1="20" x2="65" y2="145" stroke="#222" stroke-width="1.3"/>
+          <line x1="65" y1="145" x2="300" y2="145" stroke="#222" stroke-width="1.3"/>
+          <text x="40" y="85" text-anchor="middle" class="svg-label">c<tspan dy="3" font-size="8">p</tspan></text>
+          <text x="180" y="175" text-anchor="middle" class="svg-label">grams (x)</text>
+          <!-- Downward curve -->
+          <path d="M 80 30 Q 130 105 250 116" fill="none" stroke="#111" stroke-width="1.8"/>
+          <!-- Upward dashed line -->
+          <line x1="155" y1="138" x2="265" y2="48" stroke="#333" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <!-- Intersection dot -->
+          <circle cx="187" cy="112" r="4" fill="#111"/>
+          <line x1="187" y1="141" x2="187" y2="149" stroke="#222" stroke-width="1.2"/>
+          <text x="187" y="160" text-anchor="middle" class="svg-tick">x</text>
+          <!-- Labels -->
+          <text x="275" y="54" class="svg-tick">c<tspan dy="3" font-size="8">p</tspan><tspan dy="-3"> needed for x grams to shift (x + 30) g by 20 &deg;C</tspan></text>
+          <text x="260" y="118" class="svg-tick">Solution's c<tspan dy="3" font-size="8">p</tspan><tspan dy="-3"> if adding x grams</tspan></text>
+        </svg>
+      </div>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li>
+          When cooling to freezing, close to freezing, or lower, the dataset will likely be inaccurate, as the 2009 model was trained on standard temperatures, and lowering to that extent introduces added intermolecular forces not accounted for. Any extreme change outside a standard range will likely have errors compared to experimental data.
+        </li>
+        <li>
+          Experimental error itself can introduce errors (such as a hygroscopic salt being left exposed to the air).
+        </li>
+      </ul>
+    </section>
+
+    <!-- PAGE 3: CITATIONS -->
+    <section id="page-citations" class="page doc-page">
+      <h1>Citations &amp; Credits</h1>
+      <h2>Author</h2>
+      <p>
+        Designed and developed by Manvik Nelacanti.<br />
+        GitHub Repository: <a href="https://github.com/greenbean111/Heat-Capacity-" target="_blank" rel="noopener">https://github.com/greenbean111/Heat-Capacity-</a>
+      </p>
+
+      <h2>Thermodynamic Models &amp; Reference Datasets</h2>
+      <ul>
+        <li>
+          <strong>Laliberté (2009) Aqueous Electrolyte Heat Capacity Model:</strong>
+          Laliberté, M. (2009). <em>"A Model for Calculating the Heat Capacity of Aqueous Solutions, with Updated Density and Viscosity Data."</em>
+          Journal of Chemical &amp; Engineering Data, 54(6), 1725&ndash;1760.
+          <a href="https://doi.org/10.1021/je8008123" target="_blank" rel="noopener">doi:10.1021/je8008123</a>
+        </li>
+        <li>
+          <strong>NIST Standard Enthalpies of Formation (&Delta;H&deg;<sub>f</sub>, 298.15 K):</strong>
+          NIST Chemistry WebBook, NIST Standard Reference Database Number 69, and Wagman, D. D. et al. (1982),
+          <em>The NBS Tables of Chemical Thermodynamic Properties</em>, J. Phys. Chem. Ref. Data, 11(Suppl. 2).
+          <a href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener">webbook.nist.gov/chemistry</a>
+        </li>
+        <li>
+          <strong>Temperature-Dependent Aqueous Solubility Curves S(T):</strong>
+          Haynes, W. M. (Ed.), <em>CRC Handbook of Chemistry and Physics</em>, and Perry's <em>Chemical Engineers' Handbook</em>.
+        </li>
+        <li>
+          <strong>IAPWS-95 Pure Water Baseline:</strong>
+          Wagner, W. &amp; Pru&szlig;, A. (2002), <em>The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance</em>, J. Phys. Chem. Ref. Data, 31(2), 387&ndash;535.
+        </li>
+      </ul>
+
+      <h2>Software Libraries Used (Python Backend &amp; Parameter Export)</h2>
+      <ul>
+        <li>
+          <strong>thermo</strong> (Caleb Bell &amp; contributors) &mdash; Implementation of <code>Laliberte_heat_capacity</code> and IAPWS-95 water correlation.
+          <a href="https://github.com/CalebBell/thermo" target="_blank" rel="noopener">github.com/CalebBell/thermo</a>
+        </li>
+        <li>
+          <strong>NumPy, SciPy, Matplotlib, pytest, Rich</strong> &mdash; Used in the companion Python <code>calorimetry_engine</code> verification suite and data export pipeline.
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="plots.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
